@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RLPCmemes: assista aos memes do grupo e organize seus favoritos.">
+  <title>Minha coleção | RLPCmemes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+    <div class="container">
+      <a class="navbar-brand" href="/">RLPC<span class="brand-dot">memes</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="/index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="/catalogo.html">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="/categorias.html">Categorias</a></li>
+          <li class="nav-item"><a class="nav-link" href="/favoritos.html">Favoritos</a></li>
+          <li class="nav-item"><a class="nav-link" href="/historico.html">Histórico</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="/colecoes.html">Coleções</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="conteudo">
+    <a href="/colecoes.html" class="d-inline-block mb-3">← Todas as coleções</a>
+    <p class="eyebrow">Uma seleção sua</p>
+    <h1 id="titulo">Coleção</h1>
+
+    <form id="renomear" class="row g-2 my-3" hidden>
+      <div class="col-md-6">
+        <label for="nome" class="form-label">Nome da coleção</label>
+        <input id="nome" class="form-control" required maxlength="60">
+      </div>
+      <div class="col-md-6 d-flex align-items-end gap-2 flex-wrap">
+        <button class="btn btn-primary" type="submit">Salvar nome</button>
+        <button id="excluir" class="btn btn-outline-danger" type="button" data-bs-toggle="modal" data-bs-target="#confirmar">Excluir coleção</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status"></p>
+    <div id="videos" class="row g-4"></div>
+  </main>
+
+  <div class="modal fade" id="confirmar" tabindex="-1" aria-labelledby="confirmar-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="confirmar-titulo">Excluir esta coleção?</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">A coleção será removida. Os favoritos e o histórico serão mantidos.</div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-danger" type="button" id="confirmar-exclusao">Excluir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container d-flex justify-content-between flex-wrap gap-2">
+      <span><strong>RLPCmemes</strong> · Os memes do grupo em um só lugar.</span>
+      <span>Favoritos e coleções ficam salvos neste navegador.</span>
+    </div>
+  </footer>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="aviso" class="toast" role="status" aria-live="polite">
+      <div class="d-flex">
+        <div class="toast-body" id="aviso-texto"></div>
+        <button class="btn-close me-2 m-auto" type="button" data-bs-dismiss="toast" aria-label="Fechar aviso"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/bootstrap.bundle.min.js"></script>
+  <script type="module" src="/pages/colecao.js"></script>
+</body>
+</html>
